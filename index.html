@@ -64,7 +64,11 @@ textarea{width:100%;min-height:110px;font:.8rem monospace}details summary{cursor
 <p class="mut">I dati sono salvati solo in questo browser: fai un backup copiando il testo qui sotto.</p>
 <textarea id="tx" placeholder="Il backup o il CSV compare qui. Per importare, incolla il testo (CSV con ; come separatore: data;durata;aeromobile;tipo;note) e premi Importa."></textarea>
 <div class="row"><button class="s" id="bj">Mostra backup JSON</button><button class="s" id="ij">Importa JSON</button><button class="s" id="bc">Esporta CSV</button><button class="s" id="ic">Importa CSV</button></div>
-<label style="margin-top:8px">Oppure carica un file<input type="file" id="fl" accept=".json,.csv,.txt"></label></details></section>
+<label style="margin-top:8px">Oppure carica un file<input type="file" id="fl" accept=".json,.csv,.txt"></label>
+<h2 style="margin-top:18px">Salvataggio automatico su GitHub</h2>
+<p class="mut">Salva i dati in un file JSON di un repository <b>privato</b> a ogni modifica e li ricarica all’apertura. Serve un token con accesso solo a quel repository. Funziona solo nella copia della pagina su GitHub Pages.</p>
+<div class="grid"><label>Utente GitHub<input id="go" autocomplete="off"></label><label>Repository dati<input id="gr" autocomplete="off" placeholder="ore-di-volo-dati"></label><label>File<input id="gp" autocomplete="off" value="dati.json"></label><label>Token<input id="gt" type="password" autocomplete="off" placeholder="github_pat_…"></label></div>
+<div class="row"><button class="s" id="gv">Collega e sincronizza</button><button class="s" id="gn">Sincronizza ora</button><button class="s" id="gx">Scollega</button></div><div class="mut" id="gs" style="margin-top:8px"></div></details></section>
 </main>
 <div id="dlg" hidden><div id="dt"></div><div class="row"><button class="d" id="dy">Sì, elimina</button><button class="s" id="dn">Annulla</button></div></div>
 <div id="nt"></div>
@@ -90,8 +94,9 @@ function nd(s){s=String(s).trim();let m,y,mo,d;if(m=s.match(/^(\d{4})-(\d{1,2})-
 function ask(t,fn){$("dt").textContent=t;$("dlg").hidden=false;$("dy").onclick=()=>{$("dlg").hidden=true;fn()};$("dn").onclick=()=>{$("dlg").hidden=true}}
 
 /* ===== Archivio locale ===== */
-function load(){try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r){S.flights=Array.isArray(r.flights)?r.flights:[];S.purchases=Array.isArray(r.purchases)?r.purchases:[];S.settings={...DEF,...r.settings}}}catch(e){}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){note("Impossibile salvare nel browser.")}}
+function load(){try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r){S.flights=Array.isArray(r.flights)?r.flights:[];S.purchases=Array.isArray(r.purchases)?r.purchases:[];S.settings={...DEF,...r.settings};S.updated=r.updated||0}}catch(e){}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){note("Impossibile salvare nel browser.")}}
+function save(){S.updated=Date.now();persist();ghQueue()}
 const cleanF=(d,h,x)=>({id:uid(),date:d,h,ac:String(x.ac||"").slice(0,40),type:String(x.type||"").slice(0,30),note:String(x.note||"").slice(0,200)});
 function all(){const seen=new Set(),out=[],k=f=>f.date+"|"+f.h.toFixed(3)+"|"+(f.ac||"").toLowerCase();for(const f of S.flights){seen.add(k(f));out.push(f)}for(const f of API)if(!seen.has(k(f))){seen.add(k(f));out.push({...f,src:"API"})}return out}
 
@@ -106,7 +111,7 @@ function render(){
  $("pp").textContent=b>0?Math.round(pct)+"% delle ore acquistate":"Nessun acquisto registrato";
  const bn=$("bn");bn.replaceChildren();
  if(b>0&&r<=th)bn.append(el("div","È ora di acquistare altre ore: ne restano "+fh(r)+" (soglia "+fh(th)+").","ban e"));
- if(S.flights.length+S.purchases.length>0&&Date.now()-S.settings.backup>30*864e5)bn.append(el("div","Fai un backup: i dati sono salvati solo in questo browser (Impostazioni, backup e CSV).","ban w"));
+ if(S.flights.length+S.purchases.length>0&&Date.now()-S.settings.backup>30*864e5&&!ghOn())bn.append(el("div","Fai un backup: i dati sono salvati solo in questo browser (Impostazioni, backup e CSV).","ban w"));
  // stima
  const lim=new Date(Date.now()-n*864e5).toISOString().slice(0,10),rec=fl.filter(x=>x.date>=lim&&x.date<=today());let e;
  if(b<=0)e="Registra un acquisto per ottenere la stima.";
@@ -201,7 +206,45 @@ $("ic").onclick=()=>{const R=parseCSV($("tx").value.replace(/^\uFEFF/,""));if(!R
  if(ok){save();render()}note(ok+" voli importati"+(dup?", "+dup+" già presenti":"")+(bad?", "+bad+" righe scartate":"")+".")};
 $("fl").onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>2e6)return note("File troppo grande.");const r=new FileReader();r.onload=()=>{$("tx").value=String(r.result)};r.readAsText(f)};
 
+/* ===== Sincronizzazione GitHub: file JSON in un repository (ultima modifica vince) ===== */
+const GK="oreVolo.gh";let G={},sha=null,tmr=null,busy=false;
+try{G=JSON.parse(localStorage.getItem(GK)||"{}")||{}}catch(e){G={}}
+const ghOn=()=>!!(G.o&&G.r&&G.t&&G.p);
+const b64e=s=>btoa(unescape(encodeURIComponent(s))),b64d=s=>decodeURIComponent(escape(atob(s.replace(/\s/g,""))));
+const emsg=s=>s===401||s===403?"Token non valido o senza permessi.":s===404?"Repository o file non trovato, oppure token senza accesso.":s===409||s===422?"Conflitto con il file su GitHub: riprova.":"Errore GitHub ("+s+").";
+function ghStat(t,bad){const e=$("gs");e.textContent=t;e.style.color=bad?"var(--er)":"var(--mut)"}
+function ghReq(m,body){const u="https://api.github.com/repos/"+encodeURIComponent(G.o)+"/"+encodeURIComponent(G.r)+"/contents/"+G.p.split("/").map(encodeURIComponent).join("/");
+ return fetch(u,{method:m,cache:"no-store",headers:{Authorization:"Bearer "+G.t,Accept:"application/vnd.github+json"},body:body?JSON.stringify(body):undefined})}
+const pay=()=>JSON.stringify({v:1,updated:S.updated||0,flights:S.flights,purchases:S.purchases,settings:S.settings},null,1);
+function adopt(j){
+ S.flights=j.flights.map(x=>{const d=nd(x.date),h=Number(x.h);return d&&h>0?{...cleanF(d,h,x),id:String(x.id||uid())}:null}).filter(Boolean);
+ S.purchases=(Array.isArray(j.purchases)?j.purchases:[]).map(x=>{const d=nd(x.date),h=Number(x.h);return d&&h>0?{id:String(x.id||uid()),date:d,h,cost:x.cost!=null&&Number(x.cost)>=0?Number(x.cost):null,note:String(x.note||"").slice(0,200)}:null}).filter(Boolean);
+ if(j.settings)S.settings={...DEF,...j.settings,mode:S.settings.mode,backup:S.settings.backup};
+ S.updated=j.updated||0;persist();$("sf").value=S.settings.fmt;$("sth").value=S.settings.threshold;$("sd").value=S.settings.days;render()}
+async function ghSync(){
+ if(!ghOn())return ghStat("Non collegato.");if(busy)return;busy=true;ghStat("Sincronizzazione…");
+ try{const r=await ghReq("GET");let remote=null;
+  if(r.status===200){const j=await r.json();sha=j.sha;
+   try{remote=JSON.parse(b64d(j.content));if(!remote||!Array.isArray(remote.flights))throw 0}catch(e){throw new Error("Il file su GitHub non è un JSON valido: non lo sovrascrivo.")}}
+  else if(r.status===404)sha=null;else throw new Error(emsg(r.status));
+  const lu=S.updated||0,ru=remote?remote.updated||0:-1;
+  if(remote&&ru>lu)adopt(remote);
+  else if(!remote||lu>ru){if(!lu){S.updated=Date.now();persist()}
+   const p=await ghReq("PUT",{message:"Aggiornamento ore di volo",content:b64e(pay()),...(sha?{sha}:{})});
+   if(!p.ok)throw new Error(emsg(p.status));sha=(await p.json()).content.sha}
+  ghStat("Sincronizzato con GitHub alle "+new Date().toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}))
+ }catch(e){const m=e instanceof TypeError?"Rete non raggiungibile o accesso a GitHub bloccato.":e.message;ghStat(m,1);note(m)}
+ finally{busy=false}}
+function ghQueue(){if(!ghOn())return;clearTimeout(tmr);tmr=setTimeout(()=>busy?ghQueue():ghSync(),2000)}
+$("gv").onclick=()=>{G={o:$("go").value.trim(),r:$("gr").value.trim(),p:($("gp").value.trim()||"dati.json").replace(/^\/+/,""),t:$("gt").value.trim()||G.t};
+ if(!ghOn())return note("Compila utente, repository e token.");
+ try{localStorage.setItem(GK,JSON.stringify(G))}catch(e){}$("gt").value="";sha=null;ghSync()};
+$("gn").onclick=ghSync;
+$("gx").onclick=()=>ask("Scollegare GitHub da questo dispositivo? Il file nel repository resta com’è.",()=>{G={};try{localStorage.removeItem(GK)}catch(e){}$("go").value="";$("gr").value="";$("gp").value="dati.json";ghStat("Non collegato.");render()});
+
 /* ===== Avvio ===== */
 load();$("sf").value=S.settings.fmt;$("sth").value=S.settings.threshold;$("sd").value=S.settings.days;$("sm").value=S.settings.mode;
 resetF();resetP();sync();
+$("go").value=G.o||"";$("gr").value=G.r||"";$("gp").value=G.p||"dati.json";if(G.t)$("gt").placeholder="già salvato su questo dispositivo";
+ghOn()?ghSync():ghStat("Non collegato.");
 </script></body></html>
