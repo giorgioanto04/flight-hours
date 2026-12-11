@@ -23,6 +23,40 @@ td button{padding:4px 8px;margin-right:4px;font-size:.85rem}.row{display:flex;ga
 textarea{width:100%;min-height:110px;font:.8rem monospace}details summary{cursor:pointer;font-weight:600}
 #dlg{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;box-shadow:0 6px 24px rgba(0,0,0,.3);max-width:500px;margin:auto}
 #dlg[hidden]{display:none}#nt{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:12px;right:12px;margin:auto;max-width:500px;background:var(--tx);color:var(--bg);padding:10px;border-radius:10px;text-align:center}#nt:empty{display:none}
+</style><style>
+:root{--bg:#eef2f7;--card:#fff;--tx:#0c1b33;--mut:#5b6b82;--bd:#dde4ee;--ac:#d9560c;--on:#fff;--bl:#1d6fe0;--in:#f5f7fb;--sh:0 2px 14px rgba(12,27,51,.08)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07101f;--card:#0e1b30;--tx:#eaf1fb;--mut:#8fa3bf;--bd:#1c2c47;--ac:#ff8a3d;--on:#1a0d02;--bl:#4ea1ff;--in:#0a1527;--sh:0 2px 14px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#07101f;--card:#0e1b30;--tx:#eaf1fb;--mut:#8fa3bf;--bd:#1c2c47;--ac:#ff8a3d;--on:#1a0d02;--bl:#4ea1ff;--in:#0a1527;--sh:0 2px 14px rgba(0,0,0,.4)}
+body{font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent}main{padding:14px 14px 110px}
+h1{display:flex;align-items:center;gap:8px;font-size:1rem;letter-spacing:.12em;text-transform:uppercase;margin:6px 2px 10px}h2{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:0 0 12px}h2.sec{margin-top:22px}
+.card{border-radius:20px;padding:18px;box-shadow:var(--sh)}
+input,select,textarea{min-height:48px;font-size:16px;border-radius:12px;background:var(--in)}textarea{min-height:120px}
+button{min-height:44px;border-radius:12px;font-weight:600;color:var(--on);transition:transform .1s,opacity .15s}button:active{transform:scale(.97)}button:hover{opacity:.92}button.d{color:#fff}button.s{color:var(--ac);background:transparent}
+:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
+main>section[data-tab]{display:none}
+body[data-tab=home] main>section[data-tab=home],body[data-tab=fly] main>section[data-tab=fly],body[data-tab=buy] main>section[data-tab=buy],body[data-tab=set] main>section[data-tab=set]{display:block}
+main>section:first-of-type{background:linear-gradient(150deg,#0a2147,#17427f);color:#fff;border:0}
+main>section:first-of-type .mut{color:rgba(255,255,255,.72)}#rem{font-size:clamp(3.2rem,15vw,4.8rem);font-weight:800;letter-spacing:-.03em;line-height:1}
+main>section:first-of-type .bar{height:12px;background:rgba(255,255,255,.18);border-radius:99px;margin:14px 0 6px}.bar i{border-radius:99px}
+main>section:first-of-type .grid{margin-top:14px!important}.st{background:rgba(255,255,255,.09);border-radius:14px;padding:10px 12px}.st b{font-size:1.3rem}
+#est{margin-top:14px!important;padding-top:12px;border-top:1px solid rgba(255,255,255,.18);font-size:.95rem}
+.ban{display:flex;gap:10px;border-radius:14px;font-weight:500;border-left:4px solid currentColor}.ban::before{content:"\26A0"}
+#fab{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;font-size:2rem;line-height:1;padding:0;box-shadow:0 6px 20px rgba(0,0,0,.35);z-index:25;background:var(--ac)}#fab[hidden],#bk[hidden]{display:none}
+#nv{position:fixed;left:0;right:0;bottom:0;margin:auto;max-width:780px;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--bd);border-radius:18px 18px 0 0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:20;box-shadow:0 -4px 18px rgba(0,0,0,.08)}
+#nv button{background:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:1.2rem;min-height:52px;padding:4px}#nv button span{font-size:.7rem;font-weight:600}#nv button[aria-current=page]{color:var(--ac)}
+#bk{position:fixed;inset:0;background:rgba(3,10,25,.55);z-index:30}
+.sheet{position:fixed;left:0;right:0;bottom:0;margin:0 auto;width:100%;max-width:560px;z-index:40;border-radius:24px 24px 0 0;max-height:90vh;overflow:auto;transform:translateY(105%);visibility:hidden;transition:transform .25s,visibility .25s;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}.sheet.open{transform:none;visibility:visible}
+.x{position:absolute;top:8px;right:8px;min-width:44px}.chips{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}.chips button{min-height:40px;padding:6px 14px}
+#dlg{z-index:60}#nt{z-index:70}details>summary{display:none}
+#gs::before{content:"\25CF";margin-right:6px;color:var(--ok)}#gs[style*="--er"]::before{color:var(--er)}#gs:empty::before{display:none}
+#fB:empty::after,#pB:empty::after{content:"Nessun dato per ora.";display:block;padding:22px;text-align:center;color:var(--mut)}
+@media(max-width:699px){
+.tw{overflow:visible}table,tbody{display:block}
+#fT thead,#fT thead tr{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}#fT th{border:1px solid var(--bd);border-radius:99px;padding:6px 12px;background:var(--in)}#fT th:not([data-k]){display:none}table:not(#fT) thead{display:none}
+tbody tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;background:var(--in);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:8px}
+tbody td{border:0;padding:0;white-space:normal;grid-column:1/-1;color:var(--mut)}
+tbody td:nth-child(1){grid-column:1;color:var(--tx);font-weight:600}tbody td:nth-child(2){grid-column:2;grid-row:1;text-align:right;color:var(--ac);font-weight:700;font-size:1.1rem}
+tbody td:last-child{padding-top:8px}tbody td:empty{display:none}td button{min-height:40px;padding:8px 16px}}
 </style></head><body><main>
 <h1>✈ Le mie ore di volo</h1>
 <div id="bn"></div>
@@ -70,6 +104,8 @@ textarea{width:100%;min-height:110px;font:.8rem monospace}details summary{cursor
 <div class="grid"><label>Utente GitHub<input id="go" autocomplete="off"></label><label>Repository dati<input id="gr" autocomplete="off" placeholder="ore-di-volo-dati"></label><label>File<input id="gp" autocomplete="off" value="dati.json"></label><label>Token<input id="gt" type="password" autocomplete="off" placeholder="github_pat_…"></label></div>
 <div class="row"><button class="s" id="gv">Collega e sincronizza</button><button class="s" id="gn">Sincronizza ora</button><button class="s" id="gx">Scollega</button></div><div class="mut" id="gs" style="margin-top:8px"></div></details></section>
 </main>
+<div id="bk" hidden></div><button id="fab" type="button" aria-label="Aggiungi volo">+</button>
+<nav id="nv" aria-label="Sezioni"><button type="button" data-t="home">📊<span>Panoramica</span></button><button type="button" data-t="fly">✈️<span>Voli</span></button><button type="button" data-t="buy">🧾<span>Acquisti</span></button><button type="button" data-t="set">⚙️<span>Impostazioni</span></button></nav>
 <div id="dlg" hidden><div id="dt"></div><div class="row"><button class="d" id="dy">Sì, elimina</button><button class="s" id="dn">Annulla</button></div></div>
 <div id="nt"></div>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
@@ -145,7 +181,7 @@ function drawChart(fl){
  let c=0;const labels=[],data=[];for(const x of ev){c+=x.v;labels.push(fdate(x.d));data.push(+c.toFixed(2))}
  Chart.defaults.color=getComputedStyle(document.documentElement).getPropertyValue("--mut").trim()||"#667085";
  if(chart)chart.destroy();
- chart=new Chart($("ch"),{type:"line",data:{labels,datasets:[{label:"Ore residue",data,stepped:true,borderColor:"#1d6fe0",backgroundColor:"rgba(29,111,224,.15)",fill:true,pointRadius:2}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{title:{display:true,text:"ore"}}}}});
+ chart=new Chart($("ch"),{type:"line",data:{labels,datasets:[{label:"Ore residue",data,stepped:true,borderColor:"#1d6fe0",backgroundColor:"rgba(29,111,224,.15)",fill:true,pointRadius:2}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{title:{display:true,text:"ore"},grid:{color:"rgba(128,128,128,.15)"}},x:{grid:{display:false},ticks:{maxTicksLimit:6}}}}});
 }
 
 /* ===== Voli ===== */
@@ -241,6 +277,19 @@ $("gv").onclick=()=>{G={o:$("go").value.trim(),r:$("gr").value.trim(),p:($("gp")
  try{localStorage.setItem(GK,JSON.stringify(G))}catch(e){}$("gt").value="";sha=null;ghSync()};
 $("gn").onclick=ghSync;
 $("gx").onclick=()=>ask("Scollegare GitHub da questo dispositivo? Il file nel repository resta com’è.",()=>{G={};try{localStorage.removeItem(GK)}catch(e){}$("go").value="";$("gr").value="";$("gp").value="dati.json";ghStat("Non collegato.");render()});
+
+/* ===== Interfaccia: schede, pannello nuovo volo (solo aspetto, nessuna logica dati) ===== */
+(()=>{const secs=[...document.querySelectorAll("main>section")],tb=["home","home",null,"fly","buy","set"],nv=[...document.querySelectorAll("#nv button")];
+ secs.forEach((s,i)=>{if(tb[i])s.dataset.tab=tb[i]});
+ const sh=secs[2],bk=$("bk"),cl=el("button","✕","x s");sh.classList.add("sheet");cl.type="button";cl.setAttribute("aria-label","Chiudi");sh.prepend(cl);
+ window.openSheet=()=>{sh.classList.add("open");bk.hidden=false;setTimeout(()=>$("fh").focus(),60)};
+ window.closeSheet=()=>{sh.classList.remove("open");bk.hidden=true};
+ const ef=editFlight,rf=resetF;editFlight=id=>{ef(id);openSheet()};resetF=()=>{rf();closeSheet()};
+ cl.onclick=bk.onclick=closeSheet;$("fc").onclick=()=>resetF();addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+ const ch=el("div",null,"chips");["0:30","1:00","1:15","1:30","2:00"].forEach(v=>ch.append(btn(v,"s",()=>{$("fh").value=v})));$("fh").parentElement.after(ch);
+ const dt=secs[5].querySelector("details");dt.open=true;dt.querySelector(".grid").before(el("h2","Preferenze"));dt.querySelector("p.mut").before(el("h2","Backup e CSV","sec"));
+ function go(t){document.body.dataset.tab=t;nv.forEach(b=>b.setAttribute("aria-current",b.dataset.t===t?"page":"false"));$("fab").hidden=!(t==="home"||t==="fly");closeSheet();scrollTo(0,0)}
+ nv.forEach(b=>b.onclick=()=>go(b.dataset.t));$("fab").onclick=()=>{resetF();openSheet()};go("home")})();
 
 /* ===== Avvio ===== */
 load();$("sf").value=S.settings.fmt;$("sth").value=S.settings.threshold;$("sd").value=S.settings.days;$("sm").value=S.settings.mode;
