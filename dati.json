@@ -1,0 +1,424 @@
+{
+ "v": 1,
+ "updated": 1797023893960,
+ "flights": [
+  {
+   "id": "mxjh1rlx4bjx",
+   "date": "2026-03-23",
+   "h": 0.9333333333333333,
+   "ac": "I-MLPS",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2025 / Lesson 1 - Air Experience / HEAF"
+  },
+  {
+   "id": "mxjh1rlxwy98",
+   "date": "2026-04-08",
+   "h": 0.8833333333333333,
+   "ac": "I-MLPS",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2025 / Lesson 2 - Effects of Controls / DALAL"
+  },
+  {
+   "id": "mxjh1rlxh7uy",
+   "date": "2026-04-13",
+   "h": 1.1666666666666667,
+   "ac": "I-MLPS",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2025 / Lesson 3 - Power and Attitudes Changes / PORE"
+  },
+  {
+   "id": "mxjh1rlxye06",
+   "date": "2026-04-14",
+   "h": 0.95,
+   "ac": "I-MLPS",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2025 / Lesson 4 - Straight and Level / LAMA"
+  },
+  {
+   "id": "mxjh1rlxorr2",
+   "date": "2026-04-15",
+   "h": 0.9666666666666667,
+   "ac": "I-BUCH",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2025 / Lesson 5 - Climbing / LAMA"
+  },
+  {
+   "id": "mxjh1rlxfzp3",
+   "date": "2026-04-23",
+   "h": 1.1166666666666667,
+   "ac": "I-BUCH",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2025 / Lesson 7 - Turning / LAMA"
+  },
+  {
+   "id": "mxjh1rlx5wzn",
+   "date": "2026-04-29",
+   "h": 1.0166666666666666,
+   "ac": "I-CABG",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2025 / Lesson 8 - Revision of Previous Exercises / LAMA"
+  },
+  {
+   "id": "mxjh1rlx9x7y",
+   "date": "2026-04-30",
+   "h": 1.2,
+   "ac": "I-CABG",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2025 / Lesson 10 - Spot Turns / DALA"
+  },
+  {
+   "id": "mxjh1rlxariz",
+   "date": "2026-05-04",
+   "h": 1.1,
+   "ac": "I-CABG",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2025 / Lesson 11 - Hovering Taxiing and Spot Turns / DALA"
+  },
+  {
+   "id": "mxjh1rlx089r",
+   "date": "2026-05-05",
+   "h": 1.1,
+   "ac": "I-CABG",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2025 / Lesson 12 - Transitions / LAMA"
+  },
+  {
+   "id": "mxjh1rlx4uki",
+   "date": "2026-05-06",
+   "h": 1.1833333333333333,
+   "ac": "I-CABG",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2025 / Lesson 14 - Take-off and Landing / LAMA"
+  },
+  {
+   "id": "mxjh1rlxo7ap",
+   "date": "2026-05-15",
+   "h": 1.1,
+   "ac": "I-CABB",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2025 / (A) Lesson 14 - Transitions from hover to climb and approach to hover / HEAF (D)"
+  },
+  {
+   "id": "mxjh1rlxfcci",
+   "date": "2026-05-20",
+   "h": 1.0833333333333333,
+   "ac": "I-CABG",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2025 / (A) Lesson 15 - Circuit, Approach and Landing / DALA (A)"
+  },
+  {
+   "id": "mxjh1rlxi2gw",
+   "date": "2026-05-22",
+   "h": 1.2333333333333334,
+   "ac": "I-CABG",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2025 / (B) Lesson 16 - Quick Stops / NICDE (E)"
+  },
+  {
+   "id": "mxjh1rlx3cxi",
+   "date": "2026-05-25",
+   "h": 1.1333333333333333,
+   "ac": "I-MLPS",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2025 / (C) Lesson 17 - Basic Autorotations / MRNL (F)"
+  },
+  {
+   "id": "mxjh1rlxc64r",
+   "date": "2026-05-29",
+   "h": 1.1,
+   "ac": "I-CABG",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2025 / (D) Lesson 19 - Emergency Procedures / HEAF (D)"
+  },
+  {
+   "id": "mxjh1rlx2yvx",
+   "date": "2026-06-03",
+   "h": 1.15,
+   "ac": "I-BUCH",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2025 / (C) Lesson 18 - Revision of Previous Exercises / ABBA (C)"
+  },
+  {
+   "id": "mxjh1rlx96tk",
+   "date": "2026-06-03",
+   "h": 1.1166666666666667,
+   "ac": "I-BUCH",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2025 / (A) Lesson 22 - Steep Turns / SAMU (A)"
+  },
+  {
+   "id": "mxjh1rlxtpqj",
+   "date": "2026-06-04",
+   "h": 1.1,
+   "ac": "I-BUCH",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2025 / (A) Lesson 23 - Steep and Limited Power Approaches and Landings / DALA (B)"
+  },
+  {
+   "id": "mxjh1rlxq1i6",
+   "date": "2026-06-08",
+   "h": 1.15,
+   "ac": "I-CABY",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2025 / (E) Lesson 25 - Hover OGE and Vortex Ring / MOAN (E)"
+  },
+  {
+   "id": "mxjh1rlxxnns",
+   "date": "2026-06-08",
+   "h": 1.1666666666666667,
+   "ac": "I-CABY",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2025 / (C) Lesson 21 - Revision of Previous Exercises / MOAN (E)"
+  },
+  {
+   "id": "mxjh1rlxcxp9",
+   "date": "2026-06-09",
+   "h": 1.2166666666666668,
+   "ac": "I-CABB",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2025 / (B) Lesson 24 - Sideways and Backwards Hover Manoeuvring / MOAN (E)"
+  },
+  {
+   "id": "mxjh1rlx0eiv",
+   "date": "2026-06-10",
+   "h": 1.3166666666666667,
+   "ac": "I-CABG",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2025 / (F) Lesson 20 - Hovering and Taxiing Emergency / MOAN (E)"
+  },
+  {
+   "id": "mxjh1rlxadgc",
+   "date": "2026-06-17",
+   "h": 1.0666666666666667,
+   "ac": "I-CABG",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2025 / (C) Lesson 1 - Confined Areas / LAMA (B)"
+  },
+  {
+   "id": "mxjh1rlxcfwy",
+   "date": "2026-06-18",
+   "h": 1.0166666666666666,
+   "ac": "I-BUCH",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2025 / (D-C) Lesson 2 - Sloping Ground and Advanced Autorotation / HEAF (D)"
+  },
+  {
+   "id": "mxjh1rlxzldk",
+   "date": "2026-06-24",
+   "h": 1.1666666666666667,
+   "ac": "I-CABG",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2025 / (C) Lesson 3 - Limited Power / HEAF (E)"
+  },
+  {
+   "id": "mxjh1rlx8yyw",
+   "date": "2026-06-29",
+   "h": 1.15,
+   "ac": "I-BUCH",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2025 / (C) Lesson 4 - Performance and Planning of the Mission Out of the Field / Obstacles / Effects of the Wind / MRNL (F)"
+  },
+  {
+   "id": "mxjh1rlxvo7b",
+   "date": "2026-06-30",
+   "h": 1.1166666666666667,
+   "ac": "I-CABY",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2025 / (A) Lesson 26 - Dual navigation LIPB / SAMU (B)"
+  },
+  {
+   "id": "mxjh1rlxyrme",
+   "date": "2026-07-01",
+   "h": 1.0166666666666666,
+   "ac": "I-CABG",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2025 / (C) Lesson 6 - Refining Quick Stops and Actions Regarding Engine Failure / DALA (C)"
+  },
+  {
+   "id": "mxjh1rlxx4wi",
+   "date": "2026-07-08",
+   "h": 1.3333333333333333,
+   "ac": "I-CABG",
+   "type": "Solo",
+   "note": "CPL(H) Integrated - 2025 / (C) Lesson 27 First Solo - RILASCIO / MRNL (F)"
+  },
+  {
+   "id": "mxjh1rlx59kr",
+   "date": "2026-07-09",
+   "h": 1.3333333333333333,
+   "ac": "I-CABG",
+   "type": "Solo",
+   "note": "CPL(H) Integrated - 2025 / FIRST Solo Activity XC / MRNL (F)"
+  },
+  {
+   "id": "mxjh1rlx8r97",
+   "date": "2026-07-14",
+   "h": 1,
+   "ac": "I-CABG",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2025 / (B-A) Lesson 7 - Advanced Take-off & Landings / LAMA (C)"
+  },
+  {
+   "id": "mxjh1rlxz37m",
+   "date": "2026-07-22",
+   "h": 1.2833333333333332,
+   "ac": "I-CABB",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2025 / (C) Lesson 8 - Revision of Previous Exercises / DALA (C)"
+  },
+  {
+   "id": "mxjh1rlxglr9",
+   "date": "2026-07-28",
+   "h": 1.1,
+   "ac": "I-MLPS",
+   "type": "Solo",
+   "note": "CPL(H) Integrated - 2025 / (C) Lesson 10 - Limited Power (SPIC) / LAMA (C)"
+  },
+  {
+   "id": "mxjh1rlx4682",
+   "date": "2026-08-03",
+   "h": 1.1,
+   "ac": "I-CABB",
+   "type": "Solo",
+   "note": "CPL(H) Integrated - 2025 / (B-A) Lesson 13 - Advanced Take-off & Landings (SPIC) / SAMU (B)"
+  },
+  {
+   "id": "mxjh1rlxuthn",
+   "date": "2026-08-04",
+   "h": 1.05,
+   "ac": "I-MLPS",
+   "type": "Solo",
+   "note": "CPL(H) Integrated - 2025 / (C) Lesson 12 - Refining Quick Stops and Actions Regarding Engine Failure (SPIC) / DALA (C)"
+  },
+  {
+   "id": "mxjh1rlxv5qy",
+   "date": "2026-09-08",
+   "h": 1,
+   "ac": "I-MLPS",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2026 / (D) Lesson 24 - Revision of Autorotation / LAMA (C)"
+  },
+  {
+   "id": "mxjh1rlx3fmj",
+   "date": "2026-09-16",
+   "h": 1.15,
+   "ac": "I-CABY",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2026 / (D) Lesson 4 - Revision of Previous Exercises / HEAF (E)"
+  },
+  {
+   "id": "mxjh1rlxom2y",
+   "date": "2026-09-25",
+   "h": 1.8833333333333333,
+   "ac": "I-CABB",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2026 / (A) Lesson 28 - Dual radio navigation (e.g LIDT-LIPO-LIPN-LIDT) / MRNL (G)"
+  },
+  {
+   "id": "mxjh1rlx6g1g",
+   "date": "2026-10-07",
+   "h": 0.9333333333333333,
+   "ac": "I-CABB",
+   "type": "Solo",
+   "note": "CPL(H) Integrated - 2026 / (C) SPIC Activity / DALA (D)"
+  },
+  {
+   "id": "mxjh1rlxjyc8",
+   "date": "2026-10-08",
+   "h": 1.0166666666666666,
+   "ac": "I-MLPS",
+   "type": "Solo",
+   "note": "CPL(H) Integrated - 2026 / (B) SPIC Navigation - Navigation Problems at Low Heights and Reduced Visibility / DALA (D)"
+  },
+  {
+   "id": "mxjh1rlx8o2w",
+   "date": "2026-10-27",
+   "h": 1.1,
+   "ac": "I-CABY",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2026 / (E-D) Lesson 5 - Advanced Autorotation / HEAF (E)"
+  },
+  {
+   "id": "mxjh1rlxrqtt",
+   "date": "2026-10-28",
+   "h": 1.15,
+   "ac": "I-CABY",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2026 / (B-A) Lesson 6 - Advanced Take-off & Landings / DALA (D)"
+  },
+  {
+   "id": "mxjh1rlxbdpa",
+   "date": "2026-11-13",
+   "h": 1.1833333333333333,
+   "ac": "I-BUCH",
+   "type": "Solo",
+   "note": "CPL(H) Integrated - 2026 / SPIC Navigation / HEAF (E)"
+  },
+  {
+   "id": "mxjh1rlx47cc",
+   "date": "2026-11-25",
+   "h": 1.1,
+   "ac": "I-BUCH",
+   "type": "Addestramento",
+   "note": "CPL(H) Integrated - 2026 / (D) Lesson 8 - Revision of Previous Exercises / HEAF (F)"
+  }
+ ],
+ "purchases": [
+  {
+   "id": "mxjh4lqmzp5i",
+   "date": "2026-02-18",
+   "h": 10,
+   "cost": 5100,
+   "note": ""
+  },
+  {
+   "id": "mxjh5iof9vk0",
+   "date": "2026-05-06",
+   "h": 10,
+   "cost": 5100,
+   "note": ""
+  },
+  {
+   "id": "mxjh6mghwlpc",
+   "date": "2026-06-01",
+   "h": 10,
+   "cost": 5100,
+   "note": ""
+  },
+  {
+   "id": "mxjh7b7okqlu",
+   "date": "2026-06-16",
+   "h": 10,
+   "cost": 5100,
+   "note": ""
+  },
+  {
+   "id": "mxjh81efug0w",
+   "date": "2026-07-31",
+   "h": 10,
+   "cost": 5100,
+   "note": ""
+  },
+  {
+   "id": "mxjh8hxpq1o2",
+   "date": "2026-08-18",
+   "h": 10,
+   "cost": 5100,
+   "note": ""
+  },
+  {
+   "id": "mxjh9d2vyuwb",
+   "date": "2026-11-23",
+   "h": 10,
+   "cost": 4950,
+   "note": ""
+  }
+ ],
+ "settings": {
+  "fmt": "hm",
+  "threshold": 5,
+  "days": 90,
+  "backup": 1797023570031,
+  "mode": "man"
+ }
+}
